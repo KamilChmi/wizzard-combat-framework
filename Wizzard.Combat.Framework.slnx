@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Wizzard.Combat.Core/Wizzard.Combat.Core.csproj" />
+    <Project Path="src/Wizzard.Combat.Demo/Wizzard.Combat.Demo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Wizzard.Combat.Tests/Wizzard.Combat.Tests.csproj" />
+  </Folder>
+</Solution>

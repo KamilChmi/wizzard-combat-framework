@@ -1,0 +1,26 @@
+; Godot 4.7.2 .NET desktop demonstrator.
+config_version=5
+
+[application]
+config/name="WIZZARD Combat Framework"
+run/main_scene="res://Arena.tscn"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1180
+window/size/viewport_height=740
+window/size/window_width_override=1180
+window/size/window_height_override=740
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[dotnet]
+project/assembly_name="Wizzard.Combat.Godot"
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.031, 0.045, 0.071, 1)

@@ -1,0 +1,43 @@
+name: WIZZARD Combat Framework
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combat:
+    name: Core / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Restore dependencies
+        run: dotnet restore Wizzard.Combat.Framework.slnx --locked-mode
+      - name: Compile Release
+        run: dotnet build Wizzard.Combat.Framework.slnx --configuration Release --no-restore -warnaserror
+      - name: Run combat tests
+        run: dotnet test Wizzard.Combat.Framework.slnx --configuration Release --no-build --results-directory "${{ runner.temp }}/combat-tests" --logger 'trx;LogFileName=combat.trx'
+      - name: Upload TRX report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: combat-tests-${{ matrix.os }}
+          path: ${{ runner.temp }}/combat-tests/*.trx
+          if-no-files-found: warn
+          retention-days: 7

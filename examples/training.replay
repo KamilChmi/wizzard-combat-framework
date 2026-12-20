@@ -1,0 +1,7 @@
+# Repeatable session: ticks distance-in-mm [tap|arc|slip]
+12 1475 tap
+44 1500 arc
+24 1080 slip
+54 1850 arc
+16 1450 tap
+50 980 arc

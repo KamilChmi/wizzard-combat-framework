@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/.godot/
+**/TestResults/
+**/.vs/
+*.user
+*.suo
+*.tmp
+*.dmp
+*.log
+artifacts/
+exports/
