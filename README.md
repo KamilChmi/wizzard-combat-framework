@@ -2,11 +2,11 @@
 
 [![Windows and Linux CI](https://github.com/KamilChmi/wizzard-combat-framework/actions/workflows/wizzard-combat-framework.yml/badge.svg?branch=main)](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826)
 
-Queue an attack during a committed move, then resolve it against timing, range and target state. The same 60 Hz combat model drives a repeatable console replay and an interactive Godot arena.
+The 60 Hz C# combat core buffers attacks, resolves them against timing, range and target state, and drives both a repeatable console replay and an interactive Godot arena.
 
 **[Inspect the core](src/Wizzard.Combat.Core)** · **[Read the timing contract](docs/ARCHITECTURE.md)** · **[Open the xUnit suite](tests/Wizzard.Combat.Tests)** · **[CI results: 33 tests per OS](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826)**
 
-I commissioned this standalone sample independently of FORSAKEN. Godot handles input, movement, geometry and presentation; the engine-independent C# core owns combat decisions.
+I commissioned this sample to show how combat rules can stay independent of the engine. Godot handles input, movement, geometry and presentation; the C# core resolves combat. The sample is separate from FORSAKEN.
 
 ## Quick start
 
@@ -48,7 +48,7 @@ Player input or opponent rule
 
 **[Open the gameplay video (20 s)](https://github.com/KamilChmi/KamilChmi/blob/fc25cf970a194b7c4562ae4e5c5ff0cc6d9e14df/assets/evidence/combat-framework/WIZZARD-Combat-Framework-Windows-LIVE-Gameplay-Only.mp4)** · [Victory frame](https://github.com/KamilChmi/KamilChmi/blob/fc25cf970a194b7c4562ae4e5c5ff0cc6d9e14df/assets/evidence/combat-framework/WIZZARD-Combat-Framework-Victory.png)
 
-An owner-recorded run shows movement, combat and state telemetry, followed by defeat, restart and victory. The clip starts inside the game and has no audio.
+An owner-recorded run shows movement, combat and state telemetry, followed by defeat, restart and victory. The recording is silent.
 
 ## Inspect the API
 
@@ -72,8 +72,8 @@ Install [Godot 4.7.2 **.NET**](https://godotengine.org/download/archive/4.7.2-st
 
 ## Verification and scope
 
-[Standalone Windows and Linux CI](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826) passed locked restore, a warning-free Release build and all 33 xUnit tests on each OS. CI covers the core, not the Godot editor or a distributable game. The Godot demo also passed a separate Linux engine smoke test in headless mode. The reviewed owner recording shows Windows graphical gameplay: movement, combat and telemetry, followed by defeat, restart and victory. These observations cover that session, not a fully tested Windows build or distributable executable.
+[Standalone Windows and Linux CI](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826) passed locked restore, a warning-free Release build and all 33 xUnit tests on each OS. The Godot demo passed a separate headless engine smoke test on Linux. The Windows recording documents one graphical play session; it is separate from the core CI suite.
 
 [Architecture and timing](docs/ARCHITECTURE.md) · [Diagnostics](docs/DEBUGGING.md) · [Verification of this package](docs/VERIFICATION.md) · [Provenance](docs/PROVENANCE.md)
 
-No network replication, rollback, animation authoring, navigation, full game or anti-cheat. The deterministic contract applies to the integral combat inputs, not rendering or Godot's floating-point movement. The opponent is a distance/cooldown heuristic.
+Determinism applies to the core's integer inputs. Rendering and Godot's floating-point movement are outside that contract.
