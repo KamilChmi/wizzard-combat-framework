@@ -1,6 +1,6 @@
 # Provenance and contribution disclosure
 
-This independent sample was commissioned by Kamil Chmielowski. It is not evidence that Kamil independently authored the code or held a paid game-studio position. Owner verification and contributions should be credited separately as they occur.
+I commissioned this independent sample for my portfolio. I do not present its implementation as my sole authorship or as work completed for an external game studio.
 
 The implementation and training assets were created for this sample from its specification. No FORSAKEN project archives, original code, assets, music or gameplay footage were used in the implementation. All ability identifiers, characters, tuning values and examples are synthetic. The sample does not reference live services.
 

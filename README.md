@@ -1,10 +1,27 @@
 # WIZZARD Combat Framework 1.0.0
 
+[![Windows and Linux CI](https://github.com/KamilChmi/wizzard-combat-framework/actions/workflows/wizzard-combat-framework.yml/badge.svg?branch=main)](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826)
+
 Queue an attack during a committed move, then resolve it against timing, range and target state. The same 60 Hz combat model drives a repeatable console replay and an interactive Godot arena.
 
-**[Inspect the core](src/Wizzard.Combat.Core)** · **[Read the timing contract](docs/ARCHITECTURE.md)** · **[Open the xUnit suite](tests/Wizzard.Combat.Tests)** · **[Historical hosted run: 33 cases per OS](https://github.com/KamilChmi/KamilChmi/actions/runs/48812363475)**
+**[Inspect the core](src/Wizzard.Combat.Core)** · **[Read the timing contract](docs/ARCHITECTURE.md)** · **[Open the xUnit suite](tests/Wizzard.Combat.Tests)** · **[CI results: 33 tests per OS](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826)**
 
 I commissioned this standalone sample independently of FORSAKEN. Godot handles input, movement, geometry and presentation; the engine-independent C# core owns combat decisions.
+
+## Quick start
+
+Install [.NET SDK 10.0.405](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). The global.json pins that SDK. From the repository root, build and run the replay without opening Godot:
+
+~~~sh
+dotnet restore Wizzard.Combat.Framework.slnx --locked-mode
+dotnet build Wizzard.Combat.Framework.slnx -c Release --no-restore -warnaserror
+dotnet test Wizzard.Combat.Framework.slnx -c Release --no-build
+dotnet run --project src/Wizzard.Combat.Demo -c Release --no-build -- --replay examples/training.replay
+~~~
+
+Windows: run **scripts/verify-core.ps1** from PowerShell. Linux: **bash scripts/verify-core.sh**. The core solution deliberately excludes Godot.
+
+## Architecture
 
 ~~~text
 Player input or opponent rule
@@ -33,19 +50,6 @@ Player input or opponent rule
 
 An owner-recorded run shows movement, combat and state telemetry, followed by defeat, restart and victory. The clip starts inside the game and has no audio.
 
-## Reproduce the core
-
-Install [.NET SDK 10.0.405](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). The global.json pins that SDK. From the extracted directory:
-
-~~~sh
-dotnet restore Wizzard.Combat.Framework.slnx --locked-mode
-dotnet build Wizzard.Combat.Framework.slnx -c Release --no-restore -warnaserror
-dotnet test Wizzard.Combat.Framework.slnx -c Release --no-build
-dotnet run --project src/Wizzard.Combat.Demo -c Release --no-build -- --replay examples/training.replay
-~~~
-
-Windows: run **scripts/verify-core.ps1** from PowerShell. Linux: **bash scripts/verify-core.sh**. The core solution deliberately excludes Godot.
-
 ## Inspect the API
 
 ~~~csharp
@@ -68,7 +72,7 @@ Install [Godot 4.7.2 **.NET**](https://godotengine.org/download/archive/4.7.2-st
 
 ## Verification and scope
 
-[Historical Windows and Linux GitHub Actions run in the portfolio repository](https://github.com/KamilChmi/KamilChmi/actions/runs/48812363475) ran locked restore, Release build and 33 xUnit cases on each operating system. The Godot demo also passed a separate Linux engine smoke test in headless mode. The reviewed owner recording shows Windows graphical gameplay: movement, combat and telemetry, followed by defeat, restart and victory. These observations cover that session, not a fully tested Windows build or distributable executable.
+[Standalone Windows and Linux CI](https://github.com/KamilChmi/wizzard-combat-framework/actions/runs/50603436826) passed locked restore, a warning-free Release build and all 33 xUnit tests on each OS. CI covers the core, not the Godot editor or a distributable game. The Godot demo also passed a separate Linux engine smoke test in headless mode. The reviewed owner recording shows Windows graphical gameplay: movement, combat and telemetry, followed by defeat, restart and victory. These observations cover that session, not a fully tested Windows build or distributable executable.
 
 [Architecture and timing](docs/ARCHITECTURE.md) · [Diagnostics](docs/DEBUGGING.md) · [Verification of this package](docs/VERIFICATION.md) · [Provenance](docs/PROVENANCE.md)
 
