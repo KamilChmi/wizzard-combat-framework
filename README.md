@@ -77,3 +77,7 @@ Install [Godot 4.7.2 **.NET**](https://godotengine.org/download/archive/4.7.2-st
 [Architecture and timing](docs/ARCHITECTURE.md) · [Diagnostics](docs/DEBUGGING.md) · [Verification of this package](docs/VERIFICATION.md) · [Provenance](docs/PROVENANCE.md)
 
 Determinism applies to the core's integer inputs. Rendering and Godot's floating-point movement are outside that contract.
+
+### Join the conversation
+
+Follow FORSAKEN development and discuss combat-system design in the [official WIZZARD Interactive Discord](https://discord.gg/K6xVHGqWfK).
